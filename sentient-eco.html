@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a090d" />
+  <meta name="description" content="Sentient — intelligence with a human purpose. AI for social impact and sustainability." />
+  <title>sentient.eco — intelligence with a human purpose</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a9e83f'/%3E%3Cg transform='translate(32 32) rotate(-18) translate(-12 -12)' fill='none' stroke='%2313131a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #e9e7ee;
+  --muted: #9390a3;
+  --bg: #0a090d;
+  --purple: #7745c6;
+  --green: #a9e83f;
+  --teal: #6ce3c1;
+  --line: rgba(234, 231, 243, .14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--green);
+  color: #0a090d;
+}
+
+.app-shell {
+  overflow: hidden;
+  background: radial-gradient(circle at 78% 5%, rgba(98, 44, 171, .18), transparent 28rem), var(--bg);
+}
+
+.page-wrap {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.nav {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1280px, calc(100% - 64px));
+  margin: auto;
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk';
+  font-weight: 700;
+  letter-spacing: -.05em;
+  font-size: 19px;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  border-radius: 50%;
+  color: #13131a;
+  transform: rotate(-18deg);
+}
+
+.logo-dot {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.nav-links a {
+  transition: color .25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ink);
+}
+
+.nav-cta {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 99px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hero {
+  min-height: calc(100vh - 86px);
+  padding-top: 92px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 90px;
+}
+
+.eyebrow {
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: .12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--green);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.hero h1,
+.page-hero h1 {
+  font: 600 clamp(58px, 8vw, 112px)/.92 'Space Grotesk';
+  letter-spacing: -.085em;
+  margin: 28px 0 30px;
+  max-width: 760px;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.line-mask > span {
+  display: block;
+  animation: lineIn 1s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.line-mask:nth-child(2) > span {
+  animation-delay: .12s;
+}
+
+.line-mask:nth-child(3) > span {
+  animation-delay: .24s;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #c49aff 5%, #a9e83f 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  max-width: 400px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 34px;
+  align-items: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  border: 0;
+  border-radius: 99px;
+  padding: 15px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .25s, background .25s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button-primary {
+  background: var(--green);
+  color: #0c100c;
+}
+
+.button-ghost {
+  color: var(--ink);
+  background: transparent;
+}
+
+.play-icon {
+  border: 1px solid var(--line);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.hero-art {
+  height: 600px;
+  position: relative;
+  margin-top: -30px;
+  perspective: 1000px;
+}
+
+.hero-photo {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  width: 72%;
+  height: 79%;
+  overflow: hidden;
+  border-radius: 170px 170px 20px 20px;
+  transform: rotate(5deg);
+  box-shadow: 0 0 90px rgba(118, 59, 193, .25);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.7) contrast(1.1);
+  opacity: .72;
+}
+
+.photo-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(11, 10, 17, .15), rgba(47, 14, 79, .35));
+}
+
+.hero-orb {
+  width: 250px;
+  height: 250px;
+  position: absolute;
+  left: 6%;
+  top: 27%;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 35%, #cdff91, #648e43 30%, #241e35 68%, transparent 69%);
+  box-shadow: 0 0 60px rgba(169, 232, 63, .17);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: -20px;
+  border: 1px solid rgba(169, 232, 63, .32);
+  border-radius: 50%;
+  border-left-color: transparent;
+  animation: spin 14s linear infinite;
+}
+
+.orb-core {
+  position: absolute;
+  inset: 40px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+}
+
+.orb-label {
+  position: absolute;
+  font: 10px 'DM Mono';
+  letter-spacing: .08em;
+  color: #dcf5b0;
+  white-space: nowrap;
+}
+
+.orb-label span {
+  color: var(--green);
+}
+
+.label-top {
+  top: 20px;
+  left: 64px;
+}
+
+.label-bottom {
+  bottom: 20px;
+  left: 55px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(169, 232, 63, .18);
+  border-radius: 50%;
+  width: 430px;
+  height: 220px;
+  top: 28%;
+  left: -5%;
+  transform: rotate(-38deg);
+}
+
+.orbit-two {
+  width: 520px;
+  height: 260px;
+  transform: rotate(30deg);
+  border-color: rgba(196, 154, 255, .15);
+}
+
+.floating-note {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font: 10px 'DM Mono';
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+.floating-note span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-note b {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.note-index {
+  color: var(--green);
+}
+
+.note-one {
+  right: 0;
+  top: 28%;
+}
+
+.note-two {
+  right: 6%;
+  bottom: 12%;
+}
+
+.hero-foot {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font: 10px 'DM Mono';
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.scroll-line {
+  height: 1px;
+  width: 70px;
+  background: var(--line);
+}
+
+.marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: 19px 0;
+  color: var(--muted);
+  font: 11px 'DM Mono';
+  letter-spacing: .13em;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 50px;
+  white-space: nowrap;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee b {
+  color: var(--green);
+  font-size: 15px;
+  margin-left: 18px;
+}
+
+.intro-section,
+.challenge-preview {
+  padding: 160px 0;
+}
+
+.section-intro {
+  max-width: 700px;
+}
+
+.section-intro h2 {
+  font: 500 clamp(40px, 5.4vw, 76px)/1.02 'Space Grotesk';
+  letter-spacing: -.075em;
+  margin: 22px 0;
+}
+
+.section-intro h2 em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.section-intro p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 510px;
+  font-size: 15px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 15px;
+  margin-top: 65px;
+}
+
+.stat-card {
+  min-height: 210px;
+  border: 1px solid var(--line);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, .025);
+  position: relative;
+}
+
+.stat-feature {
+  background: linear-gradient(135deg, rgba(119, 69, 198, .32), rgba(169, 232, 63, .06));
+}
+
+.stat-number {
+  font: 500 clamp(45px, 6vw, 80px)/1 'Space Grotesk';
+  letter-spacing: -.08em;
+}
+
+.stat-label {
+  font: 11px 'DM Mono';
+  line-height: 1.6;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.mini-constellation {
+  position: absolute;
+  right: 26px;
+  top: 26px;
+  color: var(--green);
+  line-height: 1.7;
+  max-width: 90px;
+}
+
+.muted-text {
+  color: #656174;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 60px 0 30px;
+}
+
+.challenge-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  transition: border .25s, transform .25s;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .035), transparent);
+}
+
+.challenge-card:hover {
+  border-color: rgba(169, 232, 63, .5);
+  transform: translateY(-6px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--green);
+  font: 11px 'DM Mono';
+}
+
+.challenge-card h3 {
+  font: 500 28px 'Space Grotesk';
+  letter-spacing: -.05em;
+  margin: 65px 0 10px;
+}
+
+.challenge-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 240px;
+}
+
+.card-link,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font: 11px 'DM Mono';
+  margin-top: auto;
+}
+
+.text-link {
+  margin-top: 25px;
+  border-bottom: 1px solid rgba(169, 232, 63, .4);
+  padding-bottom: 7px;
+}
+
+.cta {
+  margin-top: 50px;
+  margin-bottom: 100px;
+  min-height: 430px;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 8%;
+  background: linear-gradient(120deg, #25153c, #151f1d 75%);
+  border: 1px solid rgba(169, 232, 63, .2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.cta:after {
+  content: '✦';
+  position: absolute;
+  right: 9%;
+  top: 16%;
+  font-size: 220px;
+  color: rgba(169, 232, 63, .12);
+  transform: rotate(15deg);
+}
+
+.cta h2 {
+  font: 500 clamp(46px, 6vw, 82px)/.98 'Space Grotesk';
+  letter-spacing: -.08em;
+  margin: 22px 0 35px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta h2 span {
+  color: var(--green);
+}
+
+.button-light {
+  background: var(--ink);
+  color: #151119;
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero {
+  padding: 120px 0 105px;
+}
+
+.page-hero h1 {
+  font-size: clamp(60px, 8vw, 105px);
+  margin-bottom: 25px;
+}
+
+.page-hero p {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 450px;
+  line-height: 1.7;
+}
+
+.solutions-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 50px;
+  padding-bottom: 140px;
+}
+
+.solution-tabs {
+  border-top: 1px solid var(--line);
+}
+
+.solution-tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color .2s;
+}
+
+.solution-tab > span {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font: 14px 'Space Grotesk';
+}
+
+.solution-tab.active {
+  color: var(--green);
+}
+
+.tab-index {
+  font: 10px 'DM Mono';
+  color: var(--muted);
+}
+
+.solution-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+  animation: fadeSlide .35s ease;
+}
+
+.solution-image {
+  height: 490px;
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.7);
+}
+
+.image-badge {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: rgba(10, 9, 13, .75);
+  backdrop-filter: blur(10px);
+  padding: 12px 15px;
+  font: 10px 'DM Mono';
+  color: var(--green);
+}
+
+.image-badge span:last-child {
+  color: var(--muted);
+  margin-left: 20px;
+}
+
+.solution-content {
+  padding: 50px 0;
+}
+
+.solution-content h2 {
+  font: 500 37px/1.08 'Space Grotesk';
+  letter-spacing: -.06em;
+  margin: 28px 0 65px;
+}
+
+.detail-row {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.detail-label {
+  font: 10px 'DM Mono';
+  color: var(--green);
+}
+
+.detail-row p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+
+.detail-row .impact-line {
+  color: var(--ink);
+  font-family: 'Space Grotesk';
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.challenge-all {
+  display: grid;
+  grid-template-columns: 1.4fr .7fr;
+  gap: 100px;
+  padding-bottom: 150px;
+}
+
+.challenge-list {
+  border-top: 1px solid var(--line);
+}
+
+.challenge-row {
+  display: grid;
+  grid-template-columns: 48px 30px 170px 1fr 30px;
+  gap: 10px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row-id {
+  font: 10px 'DM Mono';
+  color: var(--green);
+}
+
+.row-icon {
+  color: var(--green);
+}
+
+.challenge-row h3 {
+  font: 500 19px 'Space Grotesk';
+  margin: 0;
+}
+
+.challenge-row p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.row-arrow {
+  color: var(--muted);
+  transition: color .2s, transform .2s;
+}
+
+.challenge-row:hover .row-arrow {
+  color: var(--green);
+  transform: translate(3px, -3px);
+}
+
+.quote-panel {
+  align-self: start;
+  position: sticky;
+  top: 100px;
+  border: 1px solid var(--line);
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(119, 69, 198, .2), transparent);
+}
+
+.quote-mark {
+  font: 80px/0 'Space Grotesk';
+  color: var(--green);
+}
+
+.quote-panel p {
+  font: 500 26px/1.2 'Space Grotesk';
+  letter-spacing: -.05em;
+}
+
+.quote-credit {
+  font: 10px 'DM Mono';
+  color: var(--muted);
+}
+
+.impact-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr .8fr;
+  gap: 15px;
+  padding-bottom: 155px;
+}
+
+.impact-metric {
+  min-height: 300px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(119, 69, 198, .24), transparent);
+}
+
+.impact-metric.green {
+  background: linear-gradient(145deg, rgba(169, 232, 63, .2), transparent);
+}
+
+.metric-big {
+  display: block;
+  font: 500 clamp(65px, 8vw, 105px) 'Space Grotesk';
+  letter-spacing: -.1em;
+}
+
+.metric-big span {
+  font-size: .5em;
+  color: var(--green);
+}
+
+.metric-label {
+  font: 11px 'DM Mono';
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.metric-chart {
+  height: 60px;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  margin-top: 35px;
+}
+
+.metric-chart i {
+  width: 16%;
+  background: var(--green);
+  height: 35%;
+  opacity: .5;
+}
+
+.metric-chart i:nth-child(2) { height: 45%; }
+.metric-chart i:nth-child(3) { height: 42%; }
+.metric-chart i:nth-child(4) { height: 66%; }
+.metric-chart i:nth-child(5) { height: 58%; }
+.metric-chart i:nth-child(6) { height: 85%; }
+.metric-chart i:nth-child(7) { height: 100%; opacity: 1; }
+
+.impact-copy {
+  padding: 25px;
+}
+
+.impact-copy p {
+  font: 500 22px/1.35 'Space Grotesk';
+  letter-spacing: -.04em;
+  margin-top: 22px;
+}
+
+.roadmap {
+  padding-bottom: 150px;
+}
+
+.roadmap-line {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 70px;
+}
+
+.roadmap-step {
+  padding: 25px 25px 0 0;
+  position: relative;
+}
+
+.roadmap-step > span {
+  font: 10px 'DM Mono';
+  color: var(--green);
+}
+
+.step-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  position: absolute;
+  top: -5px;
+  left: 0;
+  box-shadow: 0 0 20px var(--green);
+}
+
+.roadmap-step h3 {
+  font: 500 30px 'Space Grotesk';
+  margin: 40px 0 10px;
+}
+
+.roadmap-step p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 230px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  padding-bottom: 150px;
+}
+
+.about-statement h2 {
+  font: 500 54px/1.04 'Space Grotesk';
+  letter-spacing: -.07em;
+  margin-top: 25px;
+}
+
+.value-item {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 16px;
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+}
+
+.value-item > span {
+  font: 10px 'DM Mono';
+  color: var(--green);
+}
+
+.value-item h3 {
+  font: 500 24px 'Space Grotesk';
+  margin: 0 0 9px;
+}
+
+.value-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 130px;
+  padding-bottom: 160px;
+}
+
+.contact-aside h2 {
+  font: 500 50px/1.05 'Space Grotesk';
+  letter-spacing: -.07em;
+  margin: 25px 0 60px;
+}
+
+.contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--muted);
+  font: 11px 'DM Mono';
+}
+
+.contact-meta span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-meta svg {
+  color: var(--green);
+}
+
+.green-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.contact-form label {
+  font: 10px 'DM Mono';
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  background: transparent;
+  color: var(--ink);
+  outline: 0;
+  font-size: 15px;
+  margin-top: 8px;
+  transition: border .2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--green);
+}
+
+.contact-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-form .button {
+  align-self: flex-start;
+}
+
+.form-error {
+  color: #ff9a9a;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: -8px 0 0;
+}
+
+.success-card {
+  border: 1px solid rgba(169, 232, 63, .4);
+  padding: 45px;
+  align-self: start;
+  background: rgba(169, 232, 63, .06);
+}
+
+.success-card svg {
+  color: var(--green);
+}
+
+.success-card h2 {
+  font: 500 34px 'Space Grotesk';
+  margin: 25px 0 10px;
+}
+
+.success-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 35px;
+  color: var(--muted);
+  font: 10px 'DM Mono';
+  align-items: center;
+}
+
+.footer .logo {
+  color: var(--ink);
+  font: 700 15px 'Space Grotesk';
+}
+
+.footer .logo-mark {
+  width: 21px;
+  height: 21px;
+}
+
+.footer .logo-mark svg {
+  width: 12px;
+}
+
+.signal-field {
+  padding: 20px 0 150px;
+}
+
+.signal-canvas {
+  height: 430px;
+  margin-top: 45px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 50%, rgba(119, 69, 198, .18), transparent 33%), linear-gradient(145deg, rgba(255, 255, 255, .04), transparent 65%);
+}
+
+.signal-canvas:before,
+.signal-canvas:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .3;
+  background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(90deg, transparent, black 18%, black 82%, transparent);
+}
+
+.signal-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  font: 11px/1.35 'DM Mono';
+  letter-spacing: .12em;
+  color: #d9ffad;
+  background: radial-gradient(circle at 36% 30%, #c5ff86, #4f6736 35%, #211a2d 70%);
+  box-shadow: 0 0 55px rgba(169, 232, 63, .2);
+}
+
+.signal-core i {
+  position: absolute;
+  inset: -17px;
+  border: 1px solid rgba(169, 232, 63, .35);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 11s linear infinite;
+}
+
+.signal-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(169, 232, 63, .2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-22deg);
+  pointer-events: none;
+}
+
+.orbit-a {
+  width: 430px;
+  height: 180px;
+  animation: orbitDrift 12s ease-in-out infinite;
+}
+
+.orbit-b {
+  width: 270px;
+  height: 390px;
+  transform: translate(-50%, -50%) rotate(52deg);
+  border-color: rgba(196, 154, 255, .18);
+  animation: orbitDrift 15s ease-in-out infinite reverse;
+}
+
+.signal-node {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  border-radius: 99px;
+  color: var(--muted);
+  background: rgba(10, 9, 13, .7);
+  backdrop-filter: blur(9px);
+  cursor: pointer;
+  font: 11px 'DM Mono';
+  transition: color .25s, border-color .25s, transform .25s, background .25s;
+}
+
+.signal-node:hover,
+.signal-node:focus-visible,
+.signal-node.active {
+  color: #0d120b;
+  border-color: var(--green);
+  background: var(--green);
+  transform: scale(1.08);
+  outline: none;
+}
+
+.signal-node svg {
+  color: var(--green);
+  transition: color .25s;
+}
+
+.signal-node:hover svg,
+.signal-node:focus-visible svg,
+.signal-node.active svg {
+  color: #0d120b;
+}
+
+.signal-node-1 { top: 17%; left: 17%; }
+.signal-node-2 { top: 12%; right: 17%; }
+.signal-node-3 { top: 48%; left: 5%; }
+.signal-node-4 { top: 48%; right: 5%; }
+.signal-node-5 { bottom: 14%; left: 21%; }
+.signal-node-6 { bottom: 14%; right: 21%; }
+
+.signal-caption {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+  animation: fadeSlide .28s ease;
+}
+
+.signal-caption strong {
+  font: 500 22px 'Space Grotesk';
+  letter-spacing: -.04em;
+}
+
+.planner {
+  padding-bottom: 150px;
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 70px;
+}
+
+.planner-intro h2 {
+  font: 500 clamp(42px, 5vw, 70px)/.98 'Space Grotesk';
+  letter-spacing: -.08em;
+  margin: 22px 0;
+}
+
+.planner-intro h2 span {
+  color: var(--green);
+}
+
+.planner-intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.planner-workspace {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(119, 69, 198, .16), rgba(255, 255, 255, .025));
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+}
+
+.planner-controls {
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.planner-controls label {
+  font: 10px 'DM Mono';
+  color: var(--muted);
+}
+
+.planner-controls select {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 28px 13px 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  font: 13px 'Manrope';
+  cursor: pointer;
+}
+
+.planner-controls select:focus {
+  border-color: var(--green);
+}
+
+.planner-controls option {
+  background: #15121c;
+}
+
+.planner-result {
+  padding: 32px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--green);
+  margin-bottom: 55px;
+}
+
+.result-number {
+  font: 11px 'DM Mono';
+}
+
+.planner-result h3 {
+  font: 500 29px/1.08 'Space Grotesk';
+  letter-spacing: -.06em;
+  margin: 18px 0 12px;
+  max-width: 300px;
+}
+
+.planner-result p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+  max-width: 320px;
+}
+
+.planner-result .text-link {
+  margin-top: auto;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+.reveal-up.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes lineIn {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbitDrift {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-22deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(-15deg) scale(1.05); }
+}
+
+@media (max-width: 800px) {
+  .page-wrap,
+  .nav {
+    width: calc(100% - 40px);
+  }
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #121017;
+    border: 1px solid var(--line);
+    padding: 22px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .hero {
+    display: block;
+    padding-top: 70px;
+    min-height: auto;
+  }
+  .hero h1 {
+    font-size: clamp(59px, 17vw, 90px);
+  }
+  .hero-art {
+    height: 470px;
+    margin-top: 30px;
+  }
+  .hero-photo {
+    width: 76%;
+    height: 78%;
+  }
+  .hero-orb {
+    width: 170px;
+    height: 170px;
+    top: 30%;
+  }
+  .orbit {
+    width: 350px;
+  }
+  .hero-foot {
+    bottom: 0;
+  }
+  .intro-section,
+  .challenge-preview {
+    padding: 100px 0;
+  }
+  .stats-grid,
+  .challenge-grid,
+  .solution-detail,
+  .impact-section,
+  .about-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .stat-card {
+    min-height: 170px;
+  }
+  .challenge-grid {
+    gap: 10px;
+  }
+  .challenge-card h3 {
+    margin-top: 45px;
+  }
+  .page-hero {
+    padding: 90px 0 70px;
+  }
+  .page-hero h1 {
+    font-size: clamp(57px, 16vw, 90px);
+  }
+  .solutions-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-bottom: 100px;
+  }
+  .solution-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .solution-tab {
+    padding: 14px 8px;
+  }
+  .solution-image {
+    height: 340px;
+  }
+  .solution-content {
+    padding: 20px 0;
+  }
+  .solution-content h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  .challenge-all {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding-bottom: 100px;
+  }
+  .challenge-row {
+    grid-template-columns: 35px 25px 1fr 25px;
+  }
+  .challenge-row p {
+    grid-column: 3 / 5;
+  }
+  .quote-panel {
+    position: static;
+  }
+  .impact-section {
+    padding-bottom: 100px;
+  }
+  .impact-copy {
+    padding: 25px 0;
+  }
+  .roadmap-line {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .roadmap-step {
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+  .step-dot {
+    left: -5px;
+    top: 0;
+  }
+  .about-grid,
+  .contact-layout {
+    gap: 55px;
+    padding-bottom: 100px;
+  }
+  .about-statement h2,
+  .contact-aside h2 {
+    font-size: 42px;
+  }
+  .footer {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .footer > span:last-child {
+    width: 100%;
+  }
+  .cta {
+    min-height: 360px;
+    margin-bottom: 70px;
+    padding: 45px 30px;
+  }
+  .cta h2 {
+    font-size: 49px;
+  }
+  .signal-field {
+    padding-bottom: 95px;
+  }
+  .signal-canvas {
+    height: 390px;
+  }
+  .signal-node {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+  .signal-node-1 { top: 10%; left: 4%; }
+  .signal-node-2 { top: 10%; right: 4%; }
+  .signal-node-3 { top: 43%; left: 3%; }
+  .signal-node-4 { top: 43%; right: 3%; }
+  .signal-node-5 { bottom: 11%; left: 5%; }
+  .signal-node-6 { bottom: 11%; right: 5%; }
+  .signal-caption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .planner {
+    padding-bottom: 95px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .planner-workspace {
+    grid-template-columns: 1fr;
+  }
+  .planner-controls {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .planner-result {
+    min-height: 280px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="app-shell">
+      <header class="nav" id="site-header"></header>
+      <main id="app-main"></main>
+      <footer class="footer page-wrap" id="site-footer"></footer>
+    </div>
+  </div>
+  <script>
+(() => {
+  const ICONS = {
+    leaf: (size = 15, strokeWidth = 2.5) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`,
+    arrowUpRight: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>`,
+    play: (size = 11) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>`,
+    sparkles: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>`,
+    heartPulse: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>`,
+    sprout: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>`,
+    earth: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-earth${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg>`,
+    accessibility: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-accessibility${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><circle cx="16" cy="4" r="1"></circle><path d="m18 19 1-7-6 1"></path><path d="m5 8 3-3 5.5 3-2.36 3.5"></path><path d="M4.24 14.5a5 5 0 0 0 6.88 6"></path><path d="M13.76 17.5a5 5 0 0 0-6.88-6"></path></svg>`,
+    users: (size = 17, extraClass = '') =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users${extraClass ? ' ' + extraClass : ''}" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>`,
+    chevronRight: (size = 15) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>`,
+    mail: (size = 17) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>`,
+    circleCheck: (size = 40) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>`,
+    menu: (size = 24) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>`,
+    close: (size = 24) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>`,
+  };
+
+  const FOCUS_AREAS = [
+    {
+      id: 'education',
+      num: '01',
+      name: 'Education',
+      icon: 'sparkles',
+      nodeClass: 'signal-node-1',
+      challenge: 'Learning support should not depend on a postcode.',
+      howAiHelps:
+        'An adaptive learning copilot maps what each learner knows, then makes the next lesson feel possible.',
+      shift: 'Personalised pathways for every classroom.',
+      image:
+        'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85',
+    },
+    {
+      id: 'healthcare',
+      num: '02',
+      name: 'Healthcare',
+      icon: 'heartPulse',
+      nodeClass: 'signal-node-2',
+      challenge: 'Early care is often limited by distance, cost, and capacity.',
+      howAiHelps:
+        'Risk-aware triage and multilingual guidance help frontline teams act earlier.',
+      shift: 'More informed decisions, closer to home.',
+      image:
+        'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85',
+    },
+    {
+      id: 'agriculture',
+      num: '03',
+      name: 'Agriculture',
+      icon: 'sprout',
+      nodeClass: 'signal-node-3',
+      challenge: 'Small growers face changing weather and shrinking resources.',
+      howAiHelps:
+        'Computer vision and local signals turn crop stress into a clear, timely action.',
+      shift: 'Resilient harvests with less waste.',
+      image:
+        'https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=1000&q=85',
+    },
+    {
+      id: 'environment',
+      num: '04',
+      name: 'Environment',
+      icon: 'earth',
+      nodeClass: 'signal-node-4',
+      challenge: 'Climate data is abundant. Local action is not.',
+      howAiHelps:
+        'Models translate complex environmental patterns into decisions communities can use.',
+      shift: 'Cleaner systems, measured in the real world.',
+      image:
+        'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=85',
+    },
+    {
+      id: 'accessibility',
+      num: '05',
+      name: 'Accessibility',
+      icon: 'accessibility',
+      nodeClass: 'signal-node-5',
+      challenge: 'Too many digital spaces still make people work harder.',
+      howAiHelps:
+        'Language, vision, and interaction layers adapt experiences to people—not the other way around.',
+      shift: 'More ways to participate and belong.',
+      image:
+        'https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?auto=format&fit=crop&w=1000&q=85',
+    },
+    {
+      id: 'communities',
+      num: '06',
+      name: 'Communities',
+      icon: 'users',
+      nodeClass: 'signal-node-6',
+      challenge: 'Local knowledge is powerful, but hard to connect at scale.',
+      howAiHelps:
+        'A community signal layer spots shared needs and routes resources where they matter.',
+      shift: 'Stronger neighbourhoods, together.',
+      image:
+        'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85',
+    },
+  ];
+
+  const SCALE_TEXT = {
+    neighbourhood: 'neighbourhood scale',
+    region: 'regional scale',
+    network: 'network scale',
+  };
+
+  const GOAL_TEXT = {
+    access: 'remove the first barrier',
+    resilience: 'prepare before the pressure arrives',
+    efficiency: 'make every resource count',
+  };
+
+  const state = {
+    route: '/',
+    menuOpen: false,
+    activeSignal: null,
+    activeSolutionId: 'education',
+    planner: {
+      area: 'education',
+      scale: 'neighbourhood',
+      goal: 'access',
+    },
+    contactSubmitted: false,
+  };
+
+  function getRouteFromHash() {
+    const h = window.location.hash.replace(/^#/, '');
+    const known = ['/', '/solutions', '/challenge', '/impact', '/about', '/contact'];
+    return known.includes(h) ? h : '/';
+  }
+
+  function linkAttrs(path) {
+    return `href="#${path}" data-route="${path}" data-discover="true"`;
+  }
+
+  function logoHtml() {
+    return `<a class="logo" data-testid="brand-logo" ${linkAttrs('/')}>
+      <span class="logo-mark">${ICONS.leaf(15, 2.5)}</span>
+      <span>sentient<span class="logo-dot">.</span>eco</span>
+    </a>`;
+  }
+
+  function ctaBannerHtml() {
+    return `<section class="cta page-wrap">
+      <div class="cta-glow"></div>
+      <div class="eyebrow">THE NEXT SIGNAL IS YOURS</div>
+      <h2>Let’s build something<br /><span>worth passing on.</span></h2>
+      <a class="button button-light" data-testid="cta-contact-button" ${linkAttrs('/contact')}>Start a conversation ${ICONS.arrowUpRight(17)}</a>
+    </section>`;
+  }
+
+  function renderHeader() {
+    const header = document.getElementById('site-header');
+    const r = state.route;
+    header.innerHTML = `
+      ${logoHtml()}
+      <nav class="nav-links${state.menuOpen ? ' open' : ''}">
+        <a data-testid="nav-solutions" class="${r === '/solutions' ? 'active' : ''}" ${linkAttrs('/solutions')}>Solutions</a>
+        <a data-testid="nav-challenge" class="${r === '/challenge' ? 'active' : ''}" ${linkAttrs('/challenge')}>The challenge</a>
+        <a data-testid="nav-impact" class="${r === '/impact' ? 'active' : ''}" ${linkAttrs('/impact')}>Impact</a>
+        <a data-testid="nav-about" class="${r === '/about' ? 'active' : ''}" ${linkAttrs('/about')}>About</a>
+        <a class="nav-cta${r === '/contact' ? ' active' : ''}" data-testid="nav-contact" ${linkAttrs('/contact')}>Let’s connect ${ICONS.arrowUpRight(15)}</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Toggle menu" data-testid="mobile-menu-button">
+        ${state.menuOpen ? ICONS.close(24) : ICONS.menu(24)}
+      </button>
+    `;
+  }
+
+  function renderFooter() {
+    const footer = document.getElementById('site-footer');
+    footer.innerHTML = `
+      ${logoHtml()}
+      <span>AI for social impact &amp; sustainability · GenXCode Tech Fest</span>
+      <span>© 2025 Sentient</span>
+    `;
+  }
+
+  function renderHome() {
+    const principles = [
+      'DESIGN FOR DIGNITY',
+      'BUILD WITH COMMUNITIES',
+      'MEASURE WHAT MATTERS',
+      'LEAVE NO ONE BEHIND',
+    ];
+    const marqueeSpans = [...principles, ...principles]
+      .map((item) => `<span>${item} <b>✦</b></span>`)
+      .join('');
+
+    const signalNodes = FOCUS_AREAS.map(
+      (item) => `
+      <button class="signal-node ${item.nodeClass}${state.activeSignal === item.id ? ' active' : ''}" data-testid="signal-node-${item.id}" data-signal-id="${item.id}">
+        ${ICONS[item.icon](17)}
+        <span>${item.name}</span>
+      </button>`
+    ).join('');
+
+    const activeSignalObj = FOCUS_AREAS.find((f) => f.id === state.activeSignal);
+    const signalCaptionHtml = activeSignalObj
+      ? `<div class="signal-caption">
+          <span class="eyebrow">ACTIVE SIGNAL / <span>${activeSignalObj.num}</span></span>
+          <strong>${activeSignalObj.shift}</strong>
+        </div>`
+      : '';
+
+    const previewCards = FOCUS_AREAS.slice(0, 3)
+      .map(
+        (item, idx) => `
+      <div class="reveal-up" style="transition-delay: ${idx * 0.08}s">
+        <a class="challenge-card" data-testid="challenge-card-${item.id}" ${linkAttrs('/challenge')}>
+          <div class="card-top">
+            <span>${item.num}</span>
+            ${ICONS[item.icon](20)}
+          </div>
+          <h3>${item.name}</h3>
+          <p>${item.challenge}</p>
+          <span class="card-link">See the signal ${ICONS.chevronRight(15)}</span>
+        </a>
+      </div>`
+      )
+      .join('');
+
+    return `
+      <section class="hero page-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow reveal-line"><span class="eyebrow-dot"></span> GENXCODE TECH FEST · AI FOR SOCIAL IMPACT</div>
+          <h1 data-testid="hero-heading">
+            <span class="line-mask"><span>intelligence</span></span>
+            <span class="line-mask"><span class="gradient-text">with a human</span></span>
+            <span class="line-mask"><span>purpose.</span></span>
+          </h1>
+          <p class="hero-sub">Sentient is a practical AI platform for the problems that shape everyday life—built with people, not just for them.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-testid="hero-explore-button" ${linkAttrs('/solutions')}>Explore the atlas ${ICONS.arrowUpRight(17)}</a>
+            <a class="button button-ghost" data-testid="hero-impact-button" ${linkAttrs('/impact')}>
+              <span class="play-icon">${ICONS.play(11)}</span> See the impact
+            </a>
+          </div>
+        </div>
+        <div class="hero-art" data-testid="hero-interactive-art">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-orb" style="transform: none;">
+            <div class="orb-core"></div>
+            <div class="orb-ring"></div>
+            <div class="orb-label label-top">LIVE SIGNAL <span>●</span></div>
+            <div class="orb-label label-bottom">PEOPLE × PLANET</div>
+          </div>
+          <div class="hero-photo" style="transform: rotate(5deg);">
+            <img alt="Futuristic green architecture" src="https://images.unsplash.com/photo-1565599573128-ae3ef5c9f478?auto=format&fit=crop&w=1200&q=85" />
+            <div class="photo-glow"></div>
+          </div>
+          <div class="floating-note note-one">
+            <span class="note-index">01</span>
+            <span>listening<b>before acting</b></span>
+          </div>
+          <div class="floating-note note-two">
+            <span class="note-index">◎</span>
+            <span>6 focus<b>areas</b></span>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <span>Move through the signal</span>
+          <span class="scroll-line"></span>
+          <span>01 / 06</span>
+        </div>
+      </section>
+
+      <div class="marquee" aria-label="Project principles">
+        <div class="marquee-track">${marqueeSpans}</div>
+      </div>
+
+      <section class="intro-section page-wrap">
+        <div class="section-intro">
+          <div class="eyebrow">WHY SENTIENT</div>
+          <h2>The future is not a <em>destination.</em><br />It’s a shared responsibility.</h2>
+          <p>We connect the dots between what communities need and what technology can do—making advanced AI feel clear, accountable, and useful in the places that matter most.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="reveal-up" style="transition-delay: 0s">
+            <div class="stat-card stat-feature">
+              <span class="stat-number">06</span>
+              <span class="stat-label">focus areas,<br />one shared future</span>
+              <div class="mini-constellation">✦　·　✧　·　✦　·</div>
+            </div>
+          </div>
+          <div class="reveal-up" style="transition-delay: 0.08s">
+            <div class="stat-card">
+              <span class="stat-number">01→∞</span>
+              <span class="stat-label">small signals<br />to systemic change</span>
+            </div>
+          </div>
+          <div class="reveal-up" style="transition-delay: 0.16s">
+            <div class="stat-card">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">designed around<br />human agency</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="signal-field page-wrap">
+        <div class="section-intro">
+          <div class="eyebrow">ONE SYSTEM, SIX SIGNALS</div>
+          <h2>Every challenge is<br /><span class="gradient-text">connected.</span></h2>
+          <p>Hover a signal to see where care, context, and computation meet.</p>
+        </div>
+        <div class="signal-canvas" data-testid="signal-field">
+          <div class="signal-core">
+            <span>human<br />agency</span>
+            <i></i>
+          </div>
+          ${signalNodes}
+          <div class="signal-orbit orbit-a"></div>
+          <div class="signal-orbit orbit-b"></div>
+        </div>
+        <div id="signal-caption-slot">${signalCaptionHtml}</div>
+      </section>
+
+      <section class="challenge-preview page-wrap">
+        <div class="section-intro">
+          <div class="eyebrow">THE CHALLENGE</div>
+          <h2>Big systems. <span class="muted-text">Close-to-home</span><br />stakes.</h2>
+          <p>The challenges are connected. So are the people closest to solving them.</p>
+        </div>
+        <div class="challenge-grid">${previewCards}</div>
+        <a class="text-link" data-testid="challenge-view-all" ${linkAttrs('/challenge')}>View all challenges ${ICONS.arrowUpRight(16)}</a>
+      </section>
+
+      ${ctaBannerHtml()}
+    `;
+  }
+
+  function renderSolutionDetailHtml(item) {
+    return `
+      <div class="solution-image">
+        <img alt="${item.name}" src="${item.image}" />
+        <div class="image-badge"><span>${item.num}</span> / 06 <span>ACTIVE PATHWAY</span></div>
+      </div>
+      <div class="solution-content">
+        <div class="eyebrow"><span>${item.name}</span> / FIELD NOTE</div>
+        <h2>${item.challenge}</h2>
+        <div class="detail-row">
+          <span class="detail-label">HOW AI HELPS</span>
+          <p>${item.howAiHelps}</p>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">THE SHIFT</span>
+          <p class="impact-line">${item.shift}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPlannerResultHtml() {
+    const areaObj = FOCUS_AREAS.find((f) => f.id === state.planner.area) || FOCUS_AREAS[0];
+    const scaleStr = SCALE_TEXT[state.planner.scale] || SCALE_TEXT.neighbourhood;
+    const goalStr = GOAL_TEXT[state.planner.goal] || GOAL_TEXT.access;
+    return `
+      <div class="result-top">
+        <span class="result-number">${areaObj.num}</span>
+        ${ICONS[areaObj.icon](22)}
+      </div>
+      <span class="eyebrow">RECOMMENDED FIRST BRIEF</span>
+      <h3>Start with <span>${areaObj.id}</span> signal mapping.</h3>
+      <p>At <span>${scaleStr}</span>, use local signals to <span>${goalStr}</span>—then test it with the people closest to the challenge.</p>
+      <a class="text-link" data-testid="planner-start-link" ${linkAttrs('/contact')}>Discuss this brief ${ICONS.arrowUpRight(16)}</a>
+    `;
+  }
+
+  function renderSolutions() {
+    const activeItem =
+      FOCUS_AREAS.find((f) => f.id === state.activeSolutionId) || FOCUS_AREAS[0];
+
+    const tabsHtml = FOCUS_AREAS.map(
+      (item) => `
+      <button class="solution-tab${item.id === activeItem.id ? ' active' : ''}" data-testid="solution-tab-${item.id}" data-solution-id="${item.id}">
+        <span><span class="tab-index">${item.num}</span>${item.name}</span>
+        ${ICONS.arrowUpRight(15)}
+      </button>`
+    ).join('');
+
+    const areaOptions = FOCUS_AREAS.map(
+      (item) =>
+        `<option value="${item.id}"${state.planner.area === item.id ? ' selected' : ''}>${item.name}</option>`
+    ).join('');
+
+    return `
+      <section class="page-hero page-wrap">
+        <div class="eyebrow">THE SOLUTION ATLAS</div>
+        <h1>AI that moves at the<br /><span class="gradient-text">speed of care.</span></h1>
+        <p>Six practical pathways from a real-world signal to an action people can feel.</p>
+      </section>
+
+      <section class="solutions-layout page-wrap">
+        <div class="solution-tabs">${tabsHtml}</div>
+        <div class="solution-detail" id="solution-detail-slot">
+          ${renderSolutionDetailHtml(activeItem)}
+        </div>
+      </section>
+
+      ${ctaBannerHtml()}
+
+      <section class="planner page-wrap" data-testid="field-planner">
+        <div class="planner-intro">
+          <div class="eyebrow">FIELD PLANNER / BETA</div>
+          <h2>Turn a concern<br />into a <span>next move.</span></h2>
+          <p>Choose a starting point. Sentient will shape a practical first brief for your team.</p>
+        </div>
+        <div class="planner-workspace">
+          <div class="planner-controls">
+            <label>01 / FOCUS AREA
+              <select data-testid="planner-area-select" id="planner-area">
+                ${areaOptions}
+              </select>
+            </label>
+            <label>02 / WORKING SCALE
+              <select data-testid="planner-scale-select" id="planner-scale">
+                <option value="neighbourhood"${state.planner.scale === 'neighbourhood' ? ' selected' : ''}>One neighbourhood</option>
+                <option value="region"${state.planner.scale === 'region' ? ' selected' : ''}>A wider region</option>
+                <option value="network"${state.planner.scale === 'network' ? ' selected' : ''}>A connected network</option>
+              </select>
+            </label>
+            <label>03 / FIRST OUTCOME
+              <select data-testid="planner-goal-select" id="planner-goal">
+                <option value="access"${state.planner.goal === 'access' ? ' selected' : ''}>Improve access</option>
+                <option value="resilience"${state.planner.goal === 'resilience' ? ' selected' : ''}>Build resilience</option>
+                <option value="efficiency"${state.planner.goal === 'efficiency' ? ' selected' : ''}>Use resources better</option>
+              </select>
+            </label>
+          </div>
+          <div class="planner-result" id="planner-result-slot">
+            ${renderPlannerResultHtml()}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderChallenge() {
+    const rowsHtml = FOCUS_AREAS.slice(0, 3)
+      .map(
+        (item, idx) => `
+      <div class="reveal-up" style="transition-delay: ${idx * 0.08}s">
+        <div class="challenge-row" data-testid="challenge-row-${item.id}">
+          <span class="row-id">${item.num}</span>
+          ${ICONS[item.icon](21, 'row-icon')}
+          <h3>${item.name}</h3>
+          <p>${item.challenge}</p>
+          ${ICONS.arrowUpRight(20, 'row-arrow')}
+        </div>
+      </div>`
+      )
+      .join('');
+
+    return `
+      <section class="page-hero page-wrap">
+        <div class="eyebrow">THE CHALLENGE</div>
+        <h1>The signal is there.<br /><span class="gradient-text">Will we listen?</span></h1>
+        <p>From classrooms to coastlines, people are already solving tomorrow’s problems. They need better tools, not louder promises.</p>
+      </section>
+
+      <section class="challenge-all page-wrap">
+        <div class="challenge-list">${rowsHtml}</div>
+        <div class="quote-panel">
+          <span class="quote-mark">“</span>
+          <p>Technology earns its place when it gives people more agency over the futures they are building.</p>
+          <span class="quote-credit">— THE SENTIENT PRINCIPLE</span>
+        </div>
+      </section>
+
+      ${ctaBannerHtml()}
+    `;
+  }
+
+  function renderImpact() {
+    const bars = '<i></i>'.repeat(7);
+    const steps = [
+      {
+        phase: 'NOW',
+        title: 'Listen',
+        copy: 'Co-design with communities and make the first signals visible.',
+      },
+      {
+        phase: 'NEXT',
+        title: 'Learn',
+        copy: 'Pilot locally. Measure honestly. Adapt without ego.',
+      },
+      {
+        phase: 'THEN',
+        title: 'Scale care',
+        copy: 'Share what works so progress compounds beyond one place.',
+      },
+    ];
+
+    const roadmapSteps = steps
+      .map(
+        (s, idx) => `
+      <div class="reveal-up" style="transition-delay: ${idx * 0.12}s">
+        <div class="roadmap-step">
+          <span>${s.phase}</span>
+          <div class="step-dot"></div>
+          <h3>${s.title}</h3>
+          <p>${s.copy}</p>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    return `
+      <section class="page-hero page-wrap">
+        <div class="eyebrow">IMPACT / 2025 → 2030</div>
+        <h1>Measure the work.<br /><span class="gradient-text">Keep the hope.</span></h1>
+        <p>We track the outcomes that matter to people and the planet—not vanity metrics.</p>
+      </section>
+
+      <section class="impact-section page-wrap">
+        <div class="impact-metric">
+          <span class="metric-big">+42<span>%</span></span>
+          <span class="metric-label">projected learning<br />engagement</span>
+          <div class="metric-chart">${bars}</div>
+        </div>
+        <div class="impact-metric green">
+          <span class="metric-big">-18<span>%</span></span>
+          <span class="metric-label">avoidable crop<br />resource use</span>
+          <div class="metric-chart">${bars}</div>
+        </div>
+        <div class="impact-copy">
+          <div class="eyebrow">A NORTH STAR, NOT A SCORECARD</div>
+          <p>These are projected outcomes for pilot communities—an invitation to test, learn, and be held accountable to the people we serve.</p>
+          <a class="text-link" data-testid="impact-collaborate-link" ${linkAttrs('/contact')}>Help shape the pilot ${ICONS.arrowUpRight(16)}</a>
+        </div>
+      </section>
+
+      <section class="roadmap page-wrap">
+        <div class="section-intro">
+          <div class="eyebrow">THE LONG VIEW</div>
+          <h2>A more useful kind of progress.</h2>
+        </div>
+        <div class="roadmap-line">${roadmapSteps}</div>
+      </section>
+
+      ${ctaBannerHtml()}
+    `;
+  }
+
+  function renderAbout() {
+    return `
+      <section class="page-hero page-wrap">
+        <div class="eyebrow">ABOUT SENTIENT</div>
+        <h1>Built for the<br /><span class="gradient-text">long now.</span></h1>
+        <p>We are a GenXCode Tech Fest team exploring what happens when AI is designed with humility, imagination, and a measurable sense of responsibility.</p>
+      </section>
+
+      <section class="about-grid page-wrap">
+        <div class="about-statement">
+          <div class="eyebrow">OUR VALUES</div>
+          <h2>Progress is only progress when everyone can feel it.</h2>
+        </div>
+        <div class="values">
+          <div class="reveal-up" style="transition-delay: 0s">
+            <div class="value-item">
+              <span>01</span>
+              <div>
+                <h3>Human agency</h3>
+                <p>AI should expand a person’s choices, never quietly make them for them.</p>
+              </div>
+            </div>
+          </div>
+          <div class="reveal-up" style="transition-delay: 0.1s">
+            <div class="value-item">
+              <span>02</span>
+              <div>
+                <h3>Radical inclusion</h3>
+                <p>The people closest to a challenge belong at the centre of its solution.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      ${ctaBannerHtml()}
+    `;
+  }
+
+  function renderContactRightSlot() {
+    if (state.contactSubmitted) {
+      return `
+        <div class="success-card" data-testid="contact-success">
+          ${ICONS.circleCheck(40)}
+          <h2>Signal received.</h2>
+          <p>Thanks for reaching out. We’ll be in touch soon.</p>
+          <a class="text-link" data-testid="contact-success-home" ${linkAttrs('/')}>Back to the beginning ${ICONS.arrowUpRight(16)}</a>
+        </div>
+      `;
+    }
+
+    return `
+      <form class="contact-form" data-testid="contact-form" id="contact-form">
+        <label>Name
+          <input placeholder="Your name" required data-testid="contact-name-input" name="name" />
+        </label>
+        <label>Email
+          <input placeholder="you@organisation.org" required data-testid="contact-email-input" type="email" name="email" />
+        </label>
+        <label>What are you exploring?
+          <textarea name="message" placeholder="Tell us a little about the signal you’re following..." required data-testid="contact-message-input"></textarea>
+        </label>
+        <button class="button button-primary" type="submit" data-testid="contact-submit-button">
+          Send the signal ${ICONS.arrowUpRight(17)}
+        </button>
+      </form>
+    `;
+  }
+
+  function renderContact() {
+    return `
+      <section class="page-hero page-wrap">
+        <div class="eyebrow">JOIN THE MOVEMENT</div>
+        <h1>Bring a real<br /><span class="gradient-text">signal.</span></h1>
+        <p>Have a challenge, a perspective, or a partnership in mind? We’d love to hear what the future looks like from where you stand.</p>
+      </section>
+
+      <section class="contact-layout page-wrap">
+        <div class="contact-aside">
+          <div class="eyebrow">START A CONVERSATION</div>
+          <h2>Let’s make the next step feel possible.</h2>
+          <div class="contact-meta">
+            <span>${ICONS.mail(17)} hello@sentient.eco</span>
+            <span><span class="green-dot"></span> Response within 48 hours</span>
+          </div>
+        </div>
+        <div id="contact-form-slot">${renderContactRightSlot()}</div>
+      </section>
+    `;
+  }
+
+  function observeReveals() {
+    const els = document.querySelectorAll('.reveal-up');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in-view'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+
+  function bindHomeInteractions() {
+    const heroArt = document.querySelector('[data-testid="hero-interactive-art"]');
+    const heroOrb = document.querySelector('.hero-orb');
+    const heroPhoto = document.querySelector('.hero-photo');
+    if (heroArt && heroOrb && heroPhoto) {
+      heroArt.addEventListener('mousemove', (e) => {
+        const rect = heroArt.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroOrb.style.transform = `translate3d(${x * -24}px, ${y * -24}px, 0)`;
+        heroPhoto.style.transform = `rotate(5deg) translate3d(${x * 16}px, ${y * 16}px, 0)`;
+      });
+      heroArt.addEventListener('mouseleave', () => {
+        heroOrb.style.transform = 'none';
+        heroPhoto.style.transform = 'rotate(5deg)';
+      });
+    }
+
+    const signalNodes = document.querySelectorAll('.signal-node');
+    const captionSlot = document.getElementById('signal-caption-slot');
+    function activateSignal(id) {
+      state.activeSignal = id;
+      signalNodes.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.signalId === id);
+      });
+      const item = FOCUS_AREAS.find((f) => f.id === id);
+      if (item && captionSlot) {
+        captionSlot.innerHTML = `
+          <div class="signal-caption">
+            <span class="eyebrow">ACTIVE SIGNAL / <span>${item.num}</span></span>
+            <strong>${item.shift}</strong>
+          </div>
+        `;
+      }
+    }
+
+    signalNodes.forEach((btn) => {
+      const id = btn.dataset.signalId;
+      btn.addEventListener('mouseenter', () => activateSignal(id));
+      btn.addEventListener('focus', () => activateSignal(id));
+      btn.addEventListener('click', () => activateSignal(id));
+    });
+  }
+
+  function bindSolutionsInteractions() {
+    const tabs = document.querySelectorAll('.solution-tab');
+    const detailSlot = document.getElementById('solution-detail-slot');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.solutionId;
+        state.activeSolutionId = id;
+        tabs.forEach((t) => t.classList.toggle('active', t.dataset.solutionId === id));
+        const item = FOCUS_AREAS.find((f) => f.id === id);
+        if (item && detailSlot) {
+          detailSlot.innerHTML = renderSolutionDetailHtml(item);
+        }
+      });
+    });
+
+    const areaSel = document.getElementById('planner-area');
+    const scaleSel = document.getElementById('planner-scale');
+    const goalSel = document.getElementById('planner-goal');
+    const resultSlot = document.getElementById('planner-result-slot');
+
+    function updatePlanner() {
+      if (areaSel) state.planner.area = areaSel.value;
+      if (scaleSel) state.planner.scale = scaleSel.value;
+      if (goalSel) state.planner.goal = goalSel.value;
+      if (resultSlot) resultSlot.innerHTML = renderPlannerResultHtml();
+    }
+
+    if (areaSel) areaSel.addEventListener('change', updatePlanner);
+    if (scaleSel) scaleSel.addEventListener('change', updatePlanner);
+    if (goalSel) goalSel.addEventListener('change', updatePlanner);
+  }
+
+  function bindContactInteractions() {
+    const form = document.getElementById('contact-form');
+    const slot = document.getElementById('contact-form-slot');
+    if (!form || !slot) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.contactSubmitted = true;
+      slot.innerHTML = renderContactRightSlot();
+    });
+  }
+
+  function renderPage() {
+    renderHeader();
+    renderFooter();
+    const main = document.getElementById('app-main');
+    switch (state.route) {
+      case '/solutions':
+        main.innerHTML = renderSolutions();
+        bindSolutionsInteractions();
+        break;
+      case '/challenge':
+        main.innerHTML = renderChallenge();
+        break;
+      case '/impact':
+        main.innerHTML = renderImpact();
+        break;
+      case '/about':
+        main.innerHTML = renderAbout();
+        break;
+      case '/contact':
+        main.innerHTML = renderContact();
+        bindContactInteractions();
+        break;
+      default:
+        main.innerHTML = renderHome();
+        bindHomeInteractions();
+        break;
+    }
+    observeReveals();
+  }
+
+  function navigate(path) {
+    if (path !== '/contact') {
+      state.contactSubmitted = false;
+    }
+    state.menuOpen = false;
+    state.route = path;
+    window.location.hash = path;
+    renderPage();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-testid="mobile-menu-button"]');
+    if (toggle) {
+      state.menuOpen = !state.menuOpen;
+      renderHeader();
+      return;
+    }
+
+    const link = e.target.closest('a[data-route]');
+    if (link) {
+      e.preventDefault();
+      navigate(link.dataset.route);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    state.route = getRouteFromHash();
+    state.menuOpen = false;
+    renderPage();
+  });
+
+  state.route = getRouteFromHash();
+  renderPage();
+})();
+  </script>
+</body>
+</html>
